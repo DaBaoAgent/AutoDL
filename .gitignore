@@ -1,0 +1,20 @@
+.env
+scripts/.env
+佳康顺/.env
+.env.bak
+*.bak
+__pycache__/
+*.pyc
+
+# WebUI
+webui/.venv/
+webui/data/
+webui/__pycache__/
+UI_审核_*.png
+
+# 素材与成片（大文件不进git）
+爱优护/
+佳康顺/video/
+*.mp4
+*.mp3
+*.wav
