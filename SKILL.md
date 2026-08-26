@@ -3,7 +3,7 @@ name: ayh-h3
 description: 爱优护轻便侠电动轮椅H3视频生成。触发:爱优护/轻便侠/电动轮椅主图视频/推广视频。用autodl.art生成1080P视频。
 ---
 
-> **归档说明（2026-08-25）**: 本技能已并入 `autodl` 伞形技能（`references/aiyouhu-h3.md`），本文件为项目仓库归档。**下方 BaiduSyncdisk 素材路径已失效**，真实素材见伞形技能 reference（本项目 `webui/static/demo/products/` 9 张产品图 + `prompts/` 提示词）。
+> **归档说明（2026-08-25）**: 本技能已并入 `autodl` 伞形技能（`references/aiyouhu-h3.md`），本文件为项目仓库归档。**下方 BaiduSyncdisk 素材路径已失效**，真实素材见伞形技能 reference（本项目 `爱优护/` 目录素材 + `prompts/` 提示词）。
 
 # 爱优护轻便侠 218 电动轮椅 · H3 视频生成（伞形）
 
@@ -106,12 +106,16 @@ python h3_gen.py -w multi_image --prompt "提示词" \
 - 推广视频: 传 正侧展开图 + 45度带头枕图（产品外观基准），人物/场景靠提示词生成
 - 脚本从任意目录运行都能读到 `scripts/.env` 的 key
 
-## WebUI（爱优护全自动视频生成工厂）
+## 操控方式（2026-08-26 起：纯智能体）
 
-- 入口: `启动WebUI.bat`（双击）→ http://127.0.0.1:8000
-- 代码: `webui/`（FastAPI + 原生前端），说明见 `webui/README.md`
-- 能力: 9产品图+4模特图上传 / DeepSeek AI分镜(1-10个,默认6=60s) / 全智能批量1-200条(每条独立创意文案) / GPT-SoVITS本地配音(音色克隆+试听) / BGM上传或曲库 / ffmpeg拼接混流 / 任务进度+成片播放
-- 配置: AUTODL_API_KEY 存 `scripts/.env`（与 CLI 共用）；DeepSeek 读 Hermes `.env`
+WebUI 已移除，全部流程由智能体（Hermes）通过 CLI 脚本操控：
+
+- 生成: `scripts/h3_gen.py`（POST 提交 → GET 轮询 → 下载，key 读 `scripts/.env`）
+- 批量: `scripts/batch_s1_s9.py`；轮询下载: `scripts/_poll_d4.py`
+- 成片组装: `scripts/final_mix_v4_final.py`（6镜混合+云健旁白对齐+BGM）
+- 审查: `scripts/make_review_sheets.py`（2fps 抽帧联系表）
+- 配音: edge-tts 云健 zh-CN-YunjianNeural（GPT-SoVITS 已弃用）
+- 配置: AUTODL_API_KEY 存 `scripts/.env`；DeepSeek 读 Hermes `.env`
 - 坑: ASR 需 `D:\modelscope_cache` junction（sentencepiece 打不开中文路径）；h3_gen 的 sys.exit 是 SystemExit 需转 RuntimeError
 
 ## 生成记录（实测）
