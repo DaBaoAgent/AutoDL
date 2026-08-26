@@ -11,6 +11,7 @@ webui/.venv/
 webui/data/
 webui/__pycache__/
 UI_审核_*.png
+*.state.json
 
 # 素材与成片（大文件不进git）
 爱优护/
