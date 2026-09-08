@@ -1,3 +1,11 @@
+<!-- README-PROMO:START -->
+<p align="center">
+  <img src="assets/readme/hero.webp" alt="AUTODL：AI 视频生成工具箱" width="100%" />
+  <img src="assets/readme/workflow.webp" alt="AUTODL 工作流：参考图、创意脚本、H3 生成、配音合成、审核成片" width="100%" />
+  <img src="assets/readme/beginner.webp" alt="AUTODL 新手上手：配置密钥、选择模板、批量生成" width="100%" />
+</p>
+<!-- README-PROMO:END -->
+
 # ayh-h3 — 爱优护轻便侠 218 电动轮椅 H3 视频生成（主图视频 + 推广视频）
 
 基于 AutoDL.Art MiniMax H3 视频生成 API，为「爱优护 Ainsnbot 轻便侠 218 电动轮椅」生成电商主图视频与推广视频。独立于仓库的 `autodl` 技能（那个是佳康顺折叠轮椅软广），本技能产品、提示词模板、参考图全部独立。
